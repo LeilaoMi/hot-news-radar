@@ -512,7 +512,7 @@ ai_translation:
   language: "中文"                   # 翻译目标语言（如 "English", "Korean", "法语"）
   prompt_file: "ai_translation_prompt.txt"   # 提示词文件（相对于 config 目录）
 
-  batch_size: 100                   # 每批发送给 AI 的标题数，超过此数量自动分批（env AI_TRANSLATION_BATCH_SIZE 优先）
+  batch_size: 25                    # 每批发送给 AI 的标题数，超过此数量自动分批（env AI_TRANSLATION_BATCH_SIZE 优先）
   batch_interval: 2                 # 分批间隔（秒），避免触发 API 限流，0=不等待（env AI_TRANSLATION_BATCH_INTERVAL）
   cache_enabled: true               # 是否缓存译文（true=缓存, false=不缓存；env AI_CACHE_ENABLED=false 为总闸）
   temperature: 0.2                  # 翻译温度（确定性任务，宜低）
