@@ -164,11 +164,6 @@ rss:
       url: "https://hnrss.org/frontpage"
       max_age_days: 1
 
-    - id: "yahoo-finance"
-      name: "Yahoo Finance"
-      url: "https://finance.yahoo.com/news/rssindex"
-      max_age_days: 1
-
 # ===============================================================
 # 4. 报告模式
 # ===============================================================
