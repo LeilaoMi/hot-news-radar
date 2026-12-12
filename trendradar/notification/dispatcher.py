@@ -88,6 +88,7 @@ def reset_translation_memo() -> None:
         _translation_disabled_until = 0.0
 
 
+
 def parse_accounts(config_value: Optional[str]) -> List[str]:
     """解析多账号配置，并去掉末尾多余的空项（"t1;" → ["t1"]）
 
@@ -303,8 +304,10 @@ class NotificationDispatcher:
             merged_result.results.extend(result.results)
             merged_result.success_count += result.success_count
             merged_result.fail_count += result.fail_count
-            # 连续全失败熔断：单批偶发抖动可容忍，连续 2 批颗粒无收说明 AI 不可用
-            if len(batch_texts) > 0 and result.success_count == 0:
+            # 连续全失败熔断：单批偶发抖动可容忍，连续 2 批颗粒无收说明 AI 不可用。
+            # 内容审核拦截（400）例外：它由标题内容触发，与服务是否可用无关，拆批后仍可能
+            # 整批被拦；计进来就会把当天剩余的翻译全部放弃。
+            if len(batch_texts) > 0 and result.success_count == 0 and not result.moderation_blocked:
                 consecutive_failures += 1
                 if consecutive_failures >= 2:
                     remaining_count = total_count - i - len(batch_texts)

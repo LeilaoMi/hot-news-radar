@@ -30,6 +30,7 @@ class _Batch:
         self.prompt = ""
         self.raw_response = ""
         self.parsed_count = len(results)
+        self.moderation_blocked = False
 
 
 class FakeTranslator:
