@@ -164,11 +164,6 @@ rss:
       url: "https://hnrss.org/frontpage"
       max_age_days: 1
 
-    - id: "yahoo-finance"
-      name: "Yahoo Finance"
-      url: "https://finance.yahoo.com/news/rssindex"
-      max_age_days: 1
-
 # ===============================================================
 # 4. 报告模式
 # ===============================================================
@@ -514,6 +509,8 @@ ai_translation:
 
   batch_size: 25                    # 每批发送给 AI 的标题数，超过此数量自动分批（env AI_TRANSLATION_BATCH_SIZE 优先）
   batch_interval: 2                 # 分批间隔（秒），避免触发 API 限流，0=不等待（env AI_TRANSLATION_BATCH_INTERVAL）
+  budget_seconds: 450               # 翻译总预算（秒），超时放弃剩余批次、保留原文（env AI_TRANSLATION_BUDGET_SECONDS 优先，<=0 不限制）
+                                    # 冷缓存日 355 条 ≈ 15 批 ≈ 350s，300s 会砍掉尾巴；总闸仍由 ai.total_budget_seconds 控制
   cache_enabled: true               # 是否缓存译文（true=缓存, false=不缓存；env AI_CACHE_ENABLED=false 为总闸）
   temperature: 0.2                  # 翻译温度（确定性任务，宜低）
   max_split_depth: 2                # 译文编号对齐失败时的二分重试深度（0=不重试，直接保留原文）

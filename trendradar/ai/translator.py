@@ -41,6 +41,15 @@ def _sanitize_title(text: str) -> str:
     return re.sub(r"\s{2,}", " ", s).strip()
 
 
+_MODERATION_MARKERS = ("敏感", "不安全", "safety", "moderation", "content policy", "content_policy")
+
+
+def _is_moderation_error(exc: BaseException) -> bool:
+    """内容审核类拒绝（GLM 等返回 400）：整批请求被拒，同批正常标题也被连坐。"""
+    text = f"{type(exc).__name__} {exc}".lower()
+    return any(marker in text for marker in _MODERATION_MARKERS)
+
+
 @dataclass
 class TranslationResult:
     """翻译结果"""
@@ -60,6 +69,7 @@ class BatchTranslationResult:
     prompt: str = ""                # debug: 发送给 AI 的完整 prompt
     raw_response: str = ""          # debug: AI 原始响应
     parsed_count: int = 0           # debug: AI 响应解析出的条目数
+    moderation_blocked: bool = False  # 本批至少有一次内容审核拦截（服务本身可用，不算"AI 挂了"）
 
 
 class AITranslator:
@@ -326,6 +336,13 @@ class AITranslator:
             from trendradar.ai.client import AIResponseTruncated
             if isinstance(e, AIResponseTruncated) and len(chunk) > 1:
                 translated, reason = None, "输出被截断"
+            elif _is_moderation_error(e):
+                # 审核只拒绝这一次请求，同批其余标题没问题：按二分拆批定位，正常标题不连坐
+                batch_result.moderation_blocked = True
+                if len(chunk) == 1:
+                    self._mark_failed(batch_result, indices, error_msg)
+                    return
+                translated, reason = None, "内容审核拦截"
             else:
                 self._mark_failed(batch_result, indices, error_msg)
                 return

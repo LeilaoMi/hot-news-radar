@@ -88,6 +88,25 @@ def reset_translation_memo() -> None:
         _translation_disabled_until = 0.0
 
 
+# 翻译总预算默认值：冷缓存日 355 条 ≈ 15 批 x 21.5s + 批间隔 ≈ 350s，原先写死的 300s
+# 会在第 13 批左右砍掉约 50 条。总闸仍是 ai.total_budget_seconds（默认 480s）。
+DEFAULT_TRANSLATE_BUDGET_SECONDS = 450.0
+
+
+def _translate_budget_seconds() -> float:
+    """翻译总预算：env AI_TRANSLATION_BUDGET_SECONDS > yaml ai_translation.budget_seconds > 450s；<=0 不限制。"""
+    from trendradar.ai import settings  # 延迟导入：ai 包会连带导入 litellm 相关重模块
+
+    value = settings.env_float("AI_TRANSLATION_BUDGET_SECONDS")
+    if value is None:
+        raw = settings.raw_section("ai_translation").get("budget_seconds")
+        try:
+            value = float(raw) if raw not in (None, "") else None
+        except (TypeError, ValueError):
+            value = None
+    return DEFAULT_TRANSLATE_BUDGET_SECONDS if value is None else value
+
+
 def parse_accounts(config_value: Optional[str]) -> List[str]:
     """解析多账号配置，并去掉末尾多余的空项（"t1;" → ["t1"]）
 
@@ -278,7 +297,8 @@ class NotificationDispatcher:
         # 翻译是锦上添花：超预算/连续失败后放弃剩余批次、保留原文，主流程照常发布；
         # 熔断后冷却期内本进程的其它 translate_content 调用（如推送阶段）不再重试。
         # 注意：预算只在批次之间检查，单批最长仍受 AI 客户端自身超时约束。
-        TRANSLATE_BUDGET_SECONDS = 300
+        # 总预算可配：env AI_TRANSLATION_BUDGET_SECONDS > yaml ai_translation.budget_seconds。
+        translate_budget = _translate_budget_seconds()
         budget_start = time.monotonic()
         consecutive_failures = 0
 
@@ -286,10 +306,10 @@ class NotificationDispatcher:
             if batch_count > 0 and batch_interval > 0:
                 time.sleep(batch_interval)
             elapsed = time.monotonic() - budget_start
-            if elapsed > TRANSLATE_BUDGET_SECONDS:
+            if 0 < translate_budget < elapsed:
                 remaining = num_batches - batch_count
                 log.error(
-                    f"[翻译] 累计耗时 {elapsed:.0f}s 超预算 {TRANSLATE_BUDGET_SECONDS}s，"
+                    f"[翻译] 累计耗时 {elapsed:.0f}s 超预算 {translate_budget:.0f}s，"
                     f"放弃剩余 {remaining} 批共 {total_count - i} 条（保留原文，不影响发布）"
                 )
                 _translation_disabled_until = time.monotonic() + _TRANSLATION_COOLDOWN_SECONDS
@@ -303,8 +323,10 @@ class NotificationDispatcher:
             merged_result.results.extend(result.results)
             merged_result.success_count += result.success_count
             merged_result.fail_count += result.fail_count
-            # 连续全失败熔断：单批偶发抖动可容忍，连续 2 批颗粒无收说明 AI 不可用
-            if len(batch_texts) > 0 and result.success_count == 0:
+            # 连续全失败熔断：单批偶发抖动可容忍，连续 2 批颗粒无收说明 AI 不可用。
+            # 内容审核拦截（400）例外：它由标题内容触发，与服务是否可用无关，拆批后仍可能
+            # 整批被拦；计进来就会把当天剩余的翻译全部放弃。
+            if len(batch_texts) > 0 and result.success_count == 0 and not result.moderation_blocked:
                 consecutive_failures += 1
                 if consecutive_failures >= 2:
                     remaining_count = total_count - i - len(batch_texts)

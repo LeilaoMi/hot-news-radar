@@ -12,7 +12,8 @@
   ``ai.min_request_seconds`` > 15 秒）时不再发起新请求；每次请求的 timeout
   被压到 ``min(timeout, 剩余预算 / 尝试次数)``，单次调用不会越过截止时间。
 - 跨功能熔断：连续 ``circuit_breaker_threshold``（env ``AI_CIRCUIT_BREAKER_THRESHOLD``
-  > yaml > 3）次调用异常（超时 / 连接失败 / 5xx 等）后，本进程剩余 AI 功能全部跳过。
+  > yaml > 3）次**服务侧**故障（超时 / 连接失败 / 429 / 5xx）后，本进程剩余 AI 功能全部跳过。
+  4xx 客户端错误（内容审核拦截、模型名或 Key 写错）不进这个计数，见 ``is_service_failure``。
 
 预算耗尽或熔断时 ``AIClient.chat`` 抛 ``AIBudgetExhausted``，各功能按"失败、保留原文"
 降级，主流程照常发布。
@@ -41,6 +42,34 @@ def _num(env_key: str, yaml_key: str, default: float) -> float:
         except (TypeError, ValueError):
             v = None
     return default if v is None else v
+
+
+def _status_code(exc: BaseException) -> Optional[int]:
+    for attr in ("status_code", "http_status", "code"):
+        value = getattr(exc, attr, None)
+        if isinstance(value, int):
+            return value
+    value = getattr(getattr(exc, "response", None), "status_code", None)
+    return value if isinstance(value, int) else None
+
+
+def is_service_failure(exc: BaseException) -> bool:
+    """这次失败是否说明"AI 服务不可用"（决定要不要推进熔断计数）。
+
+    只有超时 / 连接失败 / 429 / 5xx 算服务侧故障。400/401/403 这类客户端错误说明服务
+    在线：内容审核拦截（GLM 对敏感标题回 400）、模型名写错、Key 失效都在这一档。把它们
+    记进熔断，会让一条敏感新闻关掉整个进程剩余的去重、翻译和分析。
+    没有状态码的未知异常仍按服务侧故障处理：未知故障持续打满超时的代价更大。
+    """
+    if isinstance(exc, (TimeoutError, ConnectionError)):
+        return True
+    name = type(exc).__name__.lower()
+    if "timeout" in name or "connection" in name or "ratelimit" in name or "internalserver" in name:
+        return True
+    code = _status_code(exc)
+    if code is not None and 400 <= code < 500:
+        return code == 429
+    return True
 
 
 class AIBudget:
@@ -122,6 +151,8 @@ class AIBudget:
             self._consecutive_failures = 0
 
     def record_failure(self, exc: BaseException) -> None:
+        if not is_service_failure(exc):
+            return
         with self._lock:
             self._consecutive_failures += 1
             if (self.circuit_threshold > 0 and not self.circuit_open
