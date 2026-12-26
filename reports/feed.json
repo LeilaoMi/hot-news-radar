@@ -1,0 +1,66 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Hot News Radar 快照订阅",
+  "home_page_url": "https://news.leilaomi.abrdns.com/",
+  "feed_url": "https://news.leilaomi.abrdns.com/reports/feed.json",
+  "description": "每日新闻雷达快照更新通知",
+  "language": "zh-CN",
+  "items": [
+    {
+      "id": "2026-12-27",
+      "url": "https://news.leilaomi.abrdns.com/reports/2026-12-27/03-41.html",
+      "title": "2026-12-27 热点雷达 · 1 个时段快照",
+      "content_text": "2026-12-27 共 1 次抓取，覆盖全天热点变化。首次 03:41，末次 03:41。",
+      "date_published": "2026-12-27T03:41:00+08:00",
+      "date_modified": "2026-12-27T03:41:00+08:00"
+    },
+    {
+      "id": "2026-12-26",
+      "url": "https://news.leilaomi.abrdns.com/reports/2026-12-26/23-17.html",
+      "title": "2026-12-26 热点雷达 · 5 个时段快照",
+      "content_text": "2026-12-26 共 5 次抓取，覆盖全天热点变化。首次 00:31，末次 23:17。",
+      "date_published": "2026-12-26T00:31:00+08:00",
+      "date_modified": "2026-12-26T23:17:00+08:00"
+    },
+    {
+      "id": "2026-12-25",
+      "url": "https://news.leilaomi.abrdns.com/reports/2026-12-25/16-57.html",
+      "title": "2026-12-25 热点雷达 · 4 个时段快照",
+      "content_text": "2026-12-25 共 4 次抓取，覆盖全天热点变化。首次 00:25，末次 16:57。",
+      "date_published": "2026-12-25T00:25:00+08:00",
+      "date_modified": "2026-12-25T16:57:00+08:00"
+    },
+    {
+      "id": "2026-12-24",
+      "url": "https://news.leilaomi.abrdns.com/reports/2026-12-24/16-46.html",
+      "title": "2026-12-24 热点雷达 · 4 个时段快照",
+      "content_text": "2026-12-24 共 4 次抓取，覆盖全天热点变化。首次 00:33，末次 16:46。",
+      "date_published": "2026-12-24T00:33:00+08:00",
+      "date_modified": "2026-12-24T16:46:00+08:00"
+    },
+    {
+      "id": "2026-12-23",
+      "url": "https://news.leilaomi.abrdns.com/reports/2026-12-23/16-45.html",
+      "title": "2026-12-23 热点雷达 · 3 个时段快照",
+      "content_text": "2026-12-23 共 3 次抓取，覆盖全天热点变化。首次 05:27，末次 16:45。",
+      "date_published": "2026-12-23T05:27:00+08:00",
+      "date_modified": "2026-12-23T16:45:00+08:00"
+    },
+    {
+      "id": "2026-12-22",
+      "url": "https://news.leilaomi.abrdns.com/reports/2026-12-22/23-52.html",
+      "title": "2026-12-22 热点雷达 · 4 个时段快照",
+      "content_text": "2026-12-22 共 4 次抓取，覆盖全天热点变化。首次 02:54，末次 23:52。",
+      "date_published": "2026-12-22T02:54:00+08:00",
+      "date_modified": "2026-12-22T23:52:00+08:00"
+    },
+    {
+      "id": "2026-12-21",
+      "url": "https://news.leilaomi.abrdns.com/reports/2026-12-21/16-48.html",
+      "title": "2026-12-21 热点雷达 · 4 个时段快照",
+      "content_text": "2026-12-21 共 4 次抓取，覆盖全天热点变化。首次 03:35，末次 16:48。",
+      "date_published": "2026-12-21T03:35:00+08:00",
+      "date_modified": "2026-12-21T16:48:00+08:00"
+    }
+  ]
+}
