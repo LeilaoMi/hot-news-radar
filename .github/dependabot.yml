@@ -12,6 +12,11 @@ updates:
       - patch
   cooldown:
     default-days: 7
+  ignore:
+  - dependency-name: fastmcp
+    update-types: ["version-update:semver-major"]
+  - dependency-name: mcp
+    update-types: ["version-update:semver-major"]
 - package-ecosystem: docker
   directory: /docker
   schedule:
