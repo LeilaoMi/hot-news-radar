@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>Hot News Radar 快照订阅</title>
+<link>https://news.leilaomi.abrdns.com/</link>
+<atom:link href="https://news.leilaomi.abrdns.com/reports/feed.xml" rel="self" type="application/rss+xml"/>
+<description>每日新闻雷达快照更新通知</description>
+<language>zh-CN</language>
+<lastBuildDate>Sun, 03 Jan 2027 01:05:00 +0800</lastBuildDate>
+<item>
+<title>2027-01-03 热点雷达 · 1 个时段快照</title>
+<link>https://news.leilaomi.abrdns.com/reports/2027-01-03/01-05.html</link>
+<guid isPermaLink="false">2027-01-03</guid>
+<pubDate>Sun, 03 Jan 2027 01:05:00 +0800</pubDate>
+<description>2027-01-03 共 1 次抓取，覆盖全天热点变化。首次 01:05，末次 01:05。</description>
+</item>
+<item>
+<title>2027-01-02 热点雷达 · 3 个时段快照</title>
+<link>https://news.leilaomi.abrdns.com/reports/2027-01-02/18-12.html</link>
+<guid isPermaLink="false">2027-01-02</guid>
+<pubDate>Sat, 02 Jan 2027 18:12:00 +0800</pubDate>
+<description>2027-01-02 共 3 次抓取，覆盖全天热点变化。首次 05:50，末次 18:12。</description>
+</item>
+<item>
+<title>2027-01-01 热点雷达 · 4 个时段快照</title>
+<link>https://news.leilaomi.abrdns.com/reports/2027-01-01/23-26.html</link>
+<guid isPermaLink="false">2027-01-01</guid>
+<pubDate>Fri, 01 Jan 2027 23:26:00 +0800</pubDate>
+<description>2027-01-01 共 4 次抓取，覆盖全天热点变化。首次 02:13，末次 23:26。</description>
+</item>
+<item>
+<title>2026-12-31 热点雷达 · 4 个时段快照</title>
+<link>https://news.leilaomi.abrdns.com/reports/2026-12-31/18-38.html</link>
+<guid isPermaLink="false">2026-12-31</guid>
+<pubDate>Thu, 31 Dec 2026 18:38:00 +0800</pubDate>
+<description>2026-12-31 共 4 次抓取，覆盖全天热点变化。首次 00:32，末次 18:38。</description>
+</item>
+<item>
+<title>2026-12-30 热点雷达 · 3 个时段快照</title>
+<link>https://news.leilaomi.abrdns.com/reports/2026-12-30/16-36.html</link>
+<guid isPermaLink="false">2026-12-30</guid>
+<pubDate>Wed, 30 Dec 2026 16:36:00 +0800</pubDate>
+<description>2026-12-30 共 3 次抓取，覆盖全天热点变化。首次 04:27，末次 16:36。</description>
+</item>
+<item>
+<title>2026-12-29 热点雷达 · 3 个时段快照</title>
+<link>https://news.leilaomi.abrdns.com/reports/2026-12-29/20-24.html</link>
+<guid isPermaLink="false">2026-12-29</guid>
+<pubDate>Tue, 29 Dec 2026 20:24:00 +0800</pubDate>
+<description>2026-12-29 共 3 次抓取，覆盖全天热点变化。首次 04:47，末次 20:24。</description>
+</item>
+<item>
+<title>2026-12-28 热点雷达 · 4 个时段快照</title>
+<link>https://news.leilaomi.abrdns.com/reports/2026-12-28/17-43.html</link>
+<guid isPermaLink="false">2026-12-28</guid>
+<pubDate>Mon, 28 Dec 2026 17:43:00 +0800</pubDate>
+<description>2026-12-28 共 4 次抓取，覆盖全天热点变化。首次 00:58，末次 17:43。</description>
+</item>
+</channel></rss>
